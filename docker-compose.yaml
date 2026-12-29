@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:19
+    container_name: gameguesser-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gameguesser
+      POSTGRES_USER: mido
+      POSTGRES_PASSWORD: localdev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
+
+
+
+
+
+
