@@ -14,8 +14,8 @@ public record GameDetailDto(
         Set<String> gameModes,
         Set<String> gameEngines,
         Set<String> perspectives,
-        String developers,
-        String publishers,
+        Set<String> developers,
+        Set<String> publishers,
         Set<String> franchises,
         Set<String> series
 ) {}

@@ -50,13 +50,15 @@ public class Game {
     @Column(name = "perspective")
     private Set<String> perspectives = new HashSet<>();
 
+    @ElementCollection
     @CollectionTable(name = "game_developers", joinColumns = @JoinColumn(name = "game_id"))
     @Column(name = "developer")
-    private String developers;
+    private Set<String> developers = new HashSet<>();
 
+    @ElementCollection
     @CollectionTable(name = "game_publishers", joinColumns = @JoinColumn(name = "game_id"))
     @Column(name = "publisher")
-    private String publishers;
+    private Set<String> publishers = new HashSet<>();
 
     @ElementCollection
     @CollectionTable(name = "game_franchises", joinColumns = @JoinColumn(name = "game_id"))
@@ -76,7 +78,7 @@ public class Game {
         this.releaseYear = releaseYear;
     }
 
-    public Game(Long id, String name, Integer releaseYear, String esrbRating, String coverImageId, Set<String> platforms, Set<String> genres, Set<String> themes, Set<String> gameModes, Set<String> gameEngines, Set<String> perspectives, String developers, String publishers, Set<String> franchises, Set<String> series) {
+    public Game(Long id, String name, Integer releaseYear, String esrbRating, String coverImageId, Set<String> platforms, Set<String> genres, Set<String> themes, Set<String> gameModes, Set<String> gameEngines, Set<String> perspectives, Set<String> developers, Set<String> publishers, Set<String> franchises, Set<String> series) {
         this.id = id;
         this.name = name;
         this.releaseYear = releaseYear;
@@ -182,19 +184,19 @@ public class Game {
         this.perspectives = perspectives;
     }
 
-    public String getDevelopers() {
+    public Set<String> getDevelopers() {
         return developers;
     }
 
-    public void setDevelopers(String developers) {
+    public void setDevelopers(Set<String> developers) {
         this.developers = developers;
     }
 
-    public String getPublishers() {
+    public Set<String> getPublishers() {
         return publishers;
     }
 
-    public void setPublishers(String publishers) {
+    public void setPublishers(Set<String> publishers) {
         this.publishers = publishers;
     }
 

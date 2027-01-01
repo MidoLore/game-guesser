@@ -26,9 +26,10 @@ public class GameController {
     }
 
     @GetMapping("/igdb-test/1")
-    public String testIgdb() {
-        return igdbClient.fetchGamesBatch(1).toString();
+    public void testIgdb() {
+        gameService.importTestBatch(100);
     }
+
 
     public List<Game> getGameById(){
         return null;

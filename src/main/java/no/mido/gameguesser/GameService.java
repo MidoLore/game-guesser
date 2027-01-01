@@ -6,19 +6,18 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.ZoneOffset;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 public class GameService {
 
     private final GameRepository gameRepository;
+    private final IgdbClient igdbClient;
 
-    public GameService(GameRepository gameRepository) {
+    public GameService(GameRepository gameRepository, IgdbClient igdbClient) {
         this.gameRepository = gameRepository;
+        this.igdbClient = igdbClient;
     }
 
     /**
@@ -111,15 +110,27 @@ public class GameService {
                 .collect(Collectors.toSet());
     }
 
-    private String extractCompanies(List<IgdbGameDto.IgdbInvolvedCompany> companies, boolean isDeveloper) {
-        if (companies == null) return null;
+    private Set<String> extractCompanies(List<IgdbGameDto.IgdbInvolvedCompany> companies, boolean isDeveloper) {
+        if (companies == null) return new HashSet<>();
 
         return companies.stream()
                 .filter(c -> c.company() != null && c.company().name() != null)
                 .filter(c -> isDeveloper ? Boolean.TRUE.equals(c.developer()) : Boolean.TRUE.equals(c.publisher()))
                 .map(c -> c.company().name())
-                .findFirst()
-                .orElse(null);
+                .collect(Collectors.toSet());
+    }
+
+    @Transactional
+    public void importTestBatch(int limit) {
+        List<IgdbGameDto> igdbGames = igdbClient.fetchGamesBatch(limit);
+        List<Game> entities = new ArrayList<>();
+
+        for (IgdbGameDto igdbGame : igdbGames) {
+            Game entity = toGameEntity(igdbGame);
+            entities.add(entity);
+        }
+
+        gameRepository.saveAll(entities);
     }
 
 
